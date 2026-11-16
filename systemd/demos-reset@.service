@@ -1,0 +1,6 @@
+[Unit]
+Description=Reset of demo %i
+After=docker.service demos-caddy.service
+[Service]
+Type=oneshot
+ExecStart=/opt/demos/reset-demo.sh %i

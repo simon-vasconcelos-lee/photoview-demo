@@ -1,0 +1,4 @@
+photoview.demo.simafri.com {
+	import commun
+	reverse_proxy photoview:80
+}

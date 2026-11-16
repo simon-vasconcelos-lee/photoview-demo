@@ -1,0 +1,32 @@
+name: demo-photoview
+services:
+  app:
+    image: photoview/photoview:master
+    restart: unless-stopped
+    environment:
+      PHOTOVIEW_DATABASE_DRIVER: sqlite
+      PHOTOVIEW_SQLITE_PATH: /home/photoview/database/photoview.db
+      PHOTOVIEW_LISTEN_IP: 0.0.0.0
+      PHOTOVIEW_MEDIA_CACHE: /home/photoview/media-cache
+      PHOTOVIEW_DISABLE_FACE_RECOGNITION: "1"
+      PHOTOVIEW_DISABLE_VIDEO_ENCODING: "1"
+    volumes:
+      - data:/home/photoview/database
+      - cache:/home/photoview/media-cache
+      - ./photos:/photos:ro
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    mem_limit: 512m
+    pids_limit: 300
+  prepare:
+    image: photoview/photoview:master
+    user: root
+    entrypoint: ["chown", "-R", "999:999", "/home/photoview/database", "/home/photoview/media-cache"]
+    volumes:
+      - data:/home/photoview/database
+      - cache:/home/photoview/media-cache
+    restart: "no"
+volumes:
+  data:
+  cache:

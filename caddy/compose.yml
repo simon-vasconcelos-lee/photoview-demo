@@ -1,0 +1,22 @@
+# Shared front end for the demos: each demo brings its site.caddy and joins the "demos" network once loaded.
+name: demos-caddy
+services:
+  caddy:
+    build: .
+    image: demos-caddy:local
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./www:/srv/www:ro
+      - /opt/demos:/demos:ro
+      - caddy_data:/data
+    networks: [demos]
+    mem_limit: 128m
+networks:
+  demos:
+    external: true
+volumes:
+  caddy_data:
+    external: true
+    name: demos_caddy_data

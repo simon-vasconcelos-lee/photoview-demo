@@ -1,4 +1,19 @@
 photoview.demo.simafri.com {
 	import commun
-	reverse_proxy photoview:80
+	reverse_proxy photoview:80 {
+		# The nightly reset wipes the sessions: Photoview then answers 401 to EVERY request carrying the old cookie, the
+		# home page included. Clear that cookie, and let a page reload by itself, logged out.
+		@perime status 401
+		handle_response @perime {
+			header Set-Cookie "auth-token=; Path=/; Max-Age=0; SameSite=Lax"
+			header Cache-Control "no-store"
+			@page {
+				method GET
+				not path /api/*
+				header Cookie *auth-token=*
+			}
+			redir @page {uri} 302
+			copy_response
+		}
+	}
 }

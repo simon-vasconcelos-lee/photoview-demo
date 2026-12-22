@@ -24,6 +24,9 @@ The script removes the containers and their volumes, pulls the latest images, st
 network, seeds it, and only then connects it to the network Caddy serves. Anything a visitor changes is gone the
 next morning, and the demo follows `master` from one night to the next.
 
+The reset also ends every session. `photoview/site.caddy` clears the old session cookie of a returning visitor, who
+lands on the login page instead of an "invalid authorization token" error.
+
 ## Secrets
 
 The admin password lives in `photoview/secrets.env` on the server, outside this repository.

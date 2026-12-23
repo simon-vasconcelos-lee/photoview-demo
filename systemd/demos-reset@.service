@@ -1,6 +1,11 @@
 [Unit]
 Description=Reset of demo %i
 After=docker.service demos-caddy.service
+StartLimitIntervalSec=1h
+StartLimitBurst=3
 [Service]
 Type=oneshot
 ExecStart=/opt/demos/reset-demo.sh %i
+TimeoutStartSec=15min
+Restart=on-failure
+RestartSec=2min

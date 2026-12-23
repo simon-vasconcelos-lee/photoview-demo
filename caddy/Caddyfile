@@ -1,14 +1,31 @@
 {
 	email admin@simafri.com
 	order replace after encode
+	order request_header after encode
 }
 (commun) {
+	# Compressed for the visitor; asked uncompressed from the demo, so that the badge can be inserted.
+	encode {
+		zstd
+		gzip
+		match {
+			header Content-Type text/html*
+			header Content-Type text/css*
+			header Content-Type text/javascript*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type image/svg+xml*
+		}
+	}
 	request_header -Accept-Encoding
 	handle_path /_simafri/* {
 		root * /srv/www
 		file_server
 	}
 	replace {
+		match {
+			header Content-Type text/html*
+		}
 		stream
 		"</body>" "<a href=\"https://www.simafri.com/en/managed-vps/\" style=\"position:fixed;right:12px;bottom:12px;z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fff;color:#1d2733;font:12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.25)\"><img src=\"/_simafri/simafri-logo.png\" alt=\"\" style=\"height:16px;width:auto;max-width:none;display:inline-block;margin:0\"> Live demo hosted by Simafri</a></body>"
 	}

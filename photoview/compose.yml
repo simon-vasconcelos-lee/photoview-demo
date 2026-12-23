@@ -17,6 +17,8 @@ services:
     depends_on:
       prepare:
         condition: service_completed_successfully
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     mem_limit: 512m
     pids_limit: 300
   prepare:
@@ -26,6 +28,10 @@ services:
     volumes:
       - data:/home/photoview/database
       - cache:/home/photoview/media-cache
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
     restart: "no"
 volumes:
   data:

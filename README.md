@@ -12,17 +12,18 @@ These files are published so that anyone can see exactly what runs behind it.
   encoding turned off, 512 MB of memory. The photos are mounted read-only.
 - `photoview/seed.sh`: creates the admin account (random password, never published), the `demo` user with
   `/photos` as its root path, then starts a scan.
-- `photoview/CREDITS.txt`: the 56 sample photos, all public domain or CC0, from Wikimedia Commons, with their authors
+- `photoview/CREDITS.txt`: the 57 sample photos, all public domain or CC0, from Wikimedia Commons, with their authors
   and source pages. The photo files themselves sit next to `compose.yml` on the server (`photoview/photos/`).
-- `caddy/`: the shared front end (automatic HTTPS, `noindex`, 2 MB request bodies, the "Live demo hosted by Simafri"
+- `caddy/`: the shared front end (automatic HTTPS, compression, `noindex`, 2 MB request bodies, the "Live demo hosted by Simafri"
   badge). `photoview/site.caddy` is the demo's own site block.
 
 ## Nightly reset
 
 `systemd/demos-reset@.timer` runs `reset-demo.sh photoview` every night at 03:00 UTC (up to 20 minutes later).
-The script removes the containers and their volumes, pulls the latest images, starts the demo on its private
-network, seeds it, and only then connects it to the network Caddy serves. Anything a visitor changes is gone the
-next morning, and the demo follows `master` from one night to the next.
+The script pulls the latest images, removes the containers and their volumes, starts the demo on its private
+network, seeds it, checks that the `demo` user sees the albums, and only then connects it to the network Caddy
+serves. A failed reset is tried again two minutes later. Anything a visitor changes is gone the next morning, and the
+demo follows `master` from one night to the next. Application logs are kept for 14 days, to read the cause of a failure.
 
 The reset also ends every session. `photoview/site.caddy` clears the old session cookie of a returning visitor, who
 lands on the login page instead of an "invalid authorization token" error.

@@ -37,6 +37,16 @@
 	request_body {
 		max_size 2MB
 	}
+	# Requests that write (logins included) are logged for 90 days, to answer an abuse report; plain visits are not.
+	@reads method GET HEAD OPTIONS
+	log_skip @reads
+	log {
+		output file /data/logs/writes.log {
+			roll_size 10MiB
+			roll_keep 10
+			roll_keep_for 2160h
+		}
+	}
 }
 demo.simafri.com {
 	import commun

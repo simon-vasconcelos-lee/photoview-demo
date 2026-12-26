@@ -31,7 +31,8 @@
 	}
 	header -Server
 	# Search engines may index the home page only: the other pages belong to the app, or to its visitors.
-	@inner not path /
+	# A demo whose "/" redirects names its real home page: `import commun /Home`.
+	@inner not path / {args[:]}
 	header @inner X-Robots-Tag "noindex"
 	request_body {
 		max_size 2MB
